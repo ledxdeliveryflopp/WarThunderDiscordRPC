@@ -3,6 +3,7 @@ import threading
 import time
 import sys
 from loguru import logger
+from pypresence import PipeClosed
 
 from src.const import const
 from src.logger import app_logger
@@ -40,7 +41,9 @@ def rpc_loop() -> None:
                 try:
                     logger.debug('Close discord connection')
                     presence_service.clear()
-                except (AssertionError, RuntimeError) as err:
+                except (
+                    AssertionError, PipeClosed, OSError, RuntimeError,
+                ) as err:
                     logger.warning(
                         f'Error while clear status -> {err}',
                     )

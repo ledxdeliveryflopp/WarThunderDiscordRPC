@@ -2,16 +2,19 @@ import time
 
 from loguru import logger
 from pypresence import ActivityType, PipeClosed, Presence
-from pypresence.utils import get_ipc_path
+from pypresence.utils import get_event_loop
 
 from src.const import const
 from src.logger import app_logger
 from src.service.api import WtApi
 from src.service.builder import Builder
+from src.service.discord_ipc import get_ipc_path, patch_pypresence
 from src.service.parser import parser
 from src.service.spawner import gv_service
 from src.settings import settings
 from src.shemas.api import MainInfoSchemas
+
+patch_pypresence()
 
 
 class PresenceService(Presence, WtApi, Builder):
@@ -28,6 +31,25 @@ class PresenceService(Presence, WtApi, Builder):
         except Exception as e:
             app_logger.warning(e)
             return None
+
+    def connect(self, attempts: int = 5) -> None:
+        """Connect to Discord, retrying while Phoenix's pipe is busy."""
+        self.update_event_loop(get_event_loop())
+        delay = 0.25
+        for attempt in range(1, attempts + 1):
+            try:
+                self.loop.run_until_complete(self.handshake())
+                app_logger.info('Connected to Discord')
+                return
+            except OSError as error:
+                if attempt == attempts:
+                    raise
+                app_logger.warning(
+                    f'Discord IPC connection failed '
+                    f'(attempt {attempt}/{attempts}), retrying -> {error}',
+                )
+                time.sleep(delay)
+                delay = min(delay * 2, 2.0)
 
     @logger.catch(exclude=(AssertionError, PipeClosed, RuntimeError))
     def set_menu_presence(self) -> None:
@@ -175,7 +197,7 @@ class PresenceService(Presence, WtApi, Builder):
             elif army_type == 'tank':
                 self.set_tank_presence(indicator_schemas=main_info)
             app_logger.info('----Finish set presence----')
-        except (AssertionError, PipeClosed) as error:
+        except (AssertionError, PipeClosed, OSError) as error:
             app_logger.warning(error)
             app_logger.debug('Trying to connect discord')
             self.connect()

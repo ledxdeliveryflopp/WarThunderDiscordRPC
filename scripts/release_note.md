@@ -1,9 +1,7 @@
-## 2.12.0
+## 2.14.0
 ---
-## V2.13.0
-1. Replaced asyncio with Gevent
-2. Replaced Pydoll-python with Gs4
-3. Delete browser
+## V2.14.0
+1. Add experimental support for Discord Phoenix by [SHOWTEX](https://github.com/SHOWTEX)
 
 ## How to use the Exe?(Windows)
 
@@ -36,10 +34,8 @@ settings:
 4. start exe file
 
 ---------------------------------------------------------------------------------------------------------------------------------------------------------
-## V2.13.0
-1. Заменил Asyncio на Gevent
-2. Заменил Pydoll-python на Bs4
-3. Убрал необходимость в браузере для парсинга названия техники
+## V2.14.0
+1. Добавлена экспериментальная поддержка Discord Phoenix от [SHOWTEX](https://github.com/SHOWTEX)
 
 ## Как использовать Exe?(Windows)
 

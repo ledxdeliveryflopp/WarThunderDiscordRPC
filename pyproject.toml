@@ -1,29 +1,29 @@
 [project]
 name = "warthunderdiscordrpc"
-version = "2.0.0"
+version = "2.14.0"
 description = ""
 authors = [
-    {name = "LedxDelivery",email = "korstim18@gmail.com"}
+    { name = "LedxDelivery", email = "korstim18@gmail.com" }
 ]
 readme = "README.md"
 requires-python = ">=3.13,<3.15"
 dependencies = [
-    "pypresence (>=4.6.1,<5.0.0)",
-    "pydantic (>=2.12.5,<3.0.0)",
-    "loguru (>=0.7.3,<0.8.0)",
-    "pyyaml (>=6.0.3,<7.0.0)",
-    "httpx (>=0.28.1,<0.29.0)",
-    "pyinstaller (>=6.17.0,<7.0.0)",
-    "pywin32 (>=311,<312)",
-    "py7zr (>=1.1.0,<2.0.0)",
-    "python-dotenv (>=1.2.2,<2.0.0)",
-    "tufup (>=0.10.0,<0.11.0)",
-    "windows-toasts (>=1.3.1,<2.0.0)",
-    "beautifulsoup4 (>=4.14.3,<5.0.0)",
-    "gevent (>=26.5.0,<27.0.0)",
+    "pypresence>=4.6.1,<5.0.0",
+    "pydantic>=2.12.5,<3.0.0",
+    "loguru>=0.7.3,<0.8.0",
+    "pyyaml>=6.0.3,<7.0.0",
+    "httpx>=0.28.1,<0.29.0",
+    "pyinstaller>=6.17.0,<7.0.0",
+    "pywin32>=311,<312",
+    "py7zr>=1.1.0,<2.0.0",
+    "python-dotenv>=1.2.2,<2.0.0",
+    "tufup>=0.10.0,<0.11.0",
+    "windows-toasts>=1.3.1,<2.0.0",
+    "beautifulsoup4>=4.14.3,<5.0.0",
+    "gevent>=26.5.0,<27.0.0",
+    "pystray>=0.19.5",
 ]
 
-
 [build-system]
-requires = ["poetry-core>=2.0.0,<3.0.0"]
-build-backend = "poetry.core.masonry.api"
+requires = ["hatchling"]
+build-backend = "hatchling.build"

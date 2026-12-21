@@ -79,28 +79,51 @@ class WinNotificationService(GitHubService):
             return latest_release_data
         return None
 
+    def get_desc_node(self, release_body: str) -> str | None:
+        """Get description node from release body.
+
+        :param release_body: release text from ReleaseSchemas.body
+
+        :return: description node from release body or None
+        """
+        nodes = {
+            'ru': 'NOTIFICATION-NODE-RU',
+            'en': 'NOTIFICATION-NODE-EN',
+        }
+        node = nodes.get(settings.lang)
+        self.notify_logger.debug(f'Notification node -> {node}')
+        if node not in release_body:
+            return None
+        after_node = release_body.partition(f'{node}:')[2]
+        node_text = after_node.splitlines()[0].strip() if after_node else ''
+        logger.info(f'Notification node text -> {node_text}')
+        return node_text
+
     def __show_update_available_notify(
             self, release_data: ReleaseSchemas,
     ) -> None:
         created_at = release_data.created_at
         latest_tag = release_data.tag_name
         title = const.presence_lang.update_header.get(
-            settings.lang
+            settings.lang,
         )
         message_base = const.presence_lang.update_message.get(
-            settings.lang
+            settings.lang,
         )
+        node_text = self.get_desc_node(release_data.body)
         if settings.lang == 'ru':
             date = created_at.strftime(
-                '%d.%m.%Y'
+                '%d.%m.%Y',
             )
             date_msg = 'Дата релиза: '
         else:
             date = created_at.strftime(
-                '%m.%d.%Y'
+                '%m.%d.%Y',
             )
             date_msg = 'Release date: '
         message_info = f'{latest_tag} \n{date_msg}{date}'
+        if node_text:
+            message_info += f' \n{node_text}'
         message = f'{message_base}{message_info}'
         self.notify_logger.debug('Show notification')
         self.notify_logger.debug(f'Notify title -> {title}')
